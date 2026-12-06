@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BackLog Discussions</title>
+<meta name="description" content="Ask for help, share your setup and themes, report bugs and suggest what BackLog should do next.">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,300..800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg-top:#0d3566;--bg-bottom:#041226;--surface-rgb:16,50,90;--text:#eef4ff;--text-rgb:238,244,255;--muted:#9db3d1;--soft:#c6d6ea;--accent:#86cbff;--accent-rgb:134,203,255;--accent-ink:#04182f;--ribbon:#b9e0ff;--bg-rgb:4,18,38}
+  html,body{margin:0;padding:0;background:var(--bg-bottom)}
+  html,body,.hp,.hp section,.hp .card,.hp .panel{transition:background-color .35s,color .35s,border-color .35s}
+  .hp{font-family:Saira,'Segoe UI',sans-serif;color:var(--text);background:var(--bg-bottom);line-height:1.55}
+  .hp *{box-sizing:border-box}
+  .hp a{color:var(--accent)}
+  .hp .in{max-width:1180px;margin:0 auto}
+  .hp section{padding:64px 24px;border-top:1px solid rgba(var(--text-rgb),.08)}
+  .hp .top{border-top:0;padding:72px 24px 56px;background:linear-gradient(180deg,var(--bg-top),var(--bg-bottom))}
+  .hp .brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+  .hp .brand span{font-weight:700;font-stretch:125%;font-size:24px;letter-spacing:.01em}
+  .hp h1{margin:0 0 12px;font-weight:720;font-stretch:125%;font-size:clamp(40px,7vw,72px);line-height:1;letter-spacing:-.012em}
+  .hp h2{margin:0 0 10px;font-weight:720;font-stretch:125%;font-size:clamp(26px,3.6vw,38px);line-height:1.05;letter-spacing:-.01em}
+  .hp .lead{margin:0 0 28px;color:var(--muted);font-size:18px;max-width:720px}
+  .hp .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .hp .b{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px;border-radius:6px;font-weight:650;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+  .hp .b.primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 0 0 4px rgba(var(--accent-rgb),.25)}
+  .hp .b.discord{background:#5865f2;color:#fff}
+  .hp .b.ghost{background:transparent;border:1.5px solid rgba(var(--text-rgb),.35);color:var(--text)}
+  .hp .themes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:30px;font-size:14px;color:var(--muted)}
+  .hp .chip{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px 0 8px;border-radius:999px;border:1.5px solid rgba(var(--text-rgb),.18);background:rgba(var(--surface-rgb),.5);color:var(--text);font:600 14px Saira,'Segoe UI',sans-serif;cursor:pointer}
+  .hp .chip i{width:18px;height:18px;border-radius:999px;display:block}
+  .hp .chip[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+  .hp .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .hp .card{display:block;background:rgba(var(--surface-rgb),.55);border:1px solid rgba(var(--text-rgb),.09);border-radius:10px;padding:24px;color:inherit;text-decoration:none}
+  .hp a.card:hover{border-color:rgba(var(--accent-rgb),.6)}
+  .hp .card h3{margin:12px 0 6px;font-weight:700;font-stretch:115%;font-size:21px;line-height:1.2}
+  .hp .card p{margin:0;color:var(--soft);font-size:16px}
+  .hp .go{display:inline-block;margin-top:14px;color:var(--accent);font-weight:600;font-size:15px}
+  .hp .ico{width:44px;height:44px;border-radius:10px;background:rgba(var(--accent-rgb),.14);color:var(--accent);display:flex;align-items:center;justify-content:center}
+  .hp .panel{background:rgba(var(--surface-rgb),.45);border:1px solid rgba(var(--text-rgb),.09);border-radius:10px;padding:24px}
+  .hp .setup h3{margin:0 0 8px;font-size:20px;font-stretch:115%}
+  .hp .setup ol{margin:10px 0 0;padding-left:22px;color:var(--soft)}
+  .hp .setup li{margin:6px 0}
+  .hp .setup code{font-size:14px;background:rgba(var(--text-rgb),.08);padding:1px 6px;border-radius:4px}
+  .hp .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+  .hp .rules li{background:rgba(var(--surface-rgb),.45);border:1px solid rgba(var(--text-rgb),.09);border-radius:10px;padding:18px 20px;color:var(--soft)}
+  .hp .rules strong{display:block;color:var(--text);font-size:17px;margin-bottom:4px}
+  .hp footer{padding:28px 24px;color:var(--muted);font-size:13px;text-align:center;border-top:1px solid rgba(var(--text-rgb),.08)}
+  #bl-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:99;background:var(--text);color:var(--bg-bottom);font:600 15px Saira,'Segoe UI',sans-serif;padding:12px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:opacity .2s,transform .2s}
+  #bl-toast.on{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:560px){.hp section{padding:48px 18px}.hp .top{padding:52px 18px 44px}.hp .b{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+<div class="hp">
+  <section class="top"><div class="in">
+    <div class="brand">
+      <svg width="30" height="26" viewBox="0 0 26 22" aria-hidden="true" style="filter:drop-shadow(0 1px 0 rgba(0,0,0,.55)) drop-shadow(0 0 6px rgba(var(--accent-rgb),.25))">
+        <defs><linearGradient id="bk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#767a83"/><stop offset=".55" stop-color="#464a52"/><stop offset="1" stop-color="#272a30"/></linearGradient><linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+        <path d="M4 11 L22 3 L22 19 Z" fill="url(#bk)" stroke="url(#bk)" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M7.2 10.2 L20.6 4.4" stroke="url(#hl)" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span>BackLog</span>
+    </div>
+    <h1>Discussions</h1>
+    <p class="lead">Ask for help, share your setup and themes, report bugs and suggest what BackLog should do next.</p>
+    <div class="btns">
+      <a class="b primary" href="https://github.com/Backwardsbud/BackLog-Front-end/discussions">Browse discussions on GitHub</a>
+      <a class="b discord" id="discord" href="#discord"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg>Join the Discord</a>
+      <a class="b ghost" href="https://github.com/Backwardsbud/BackLog-Front-end/issues/new">Report a bug</a>
+    </div>
+    <div class="themes" role="group" aria-label="Page theme"><span>Theme:</span><button type="button" class="chip" data-theme="Tide" aria-pressed="true"><i style="background:linear-gradient(135deg,#0d3566 50%,#86cbff 50%)"></i>Tide</button><button type="button" class="chip" data-theme="Monolith" aria-pressed="false"><i style="background:linear-gradient(135deg,#1d2128 50%,#ffffff 50%)"></i>Monolith</button><button type="button" class="chip" data-theme="Blade" aria-pressed="false"><i style="background:linear-gradient(135deg,#e9edf0 50%,#4f9d2d 50%)"></i>Blade</button><button type="button" class="chip" data-theme="Deck" aria-pressed="false"><i style="background:linear-gradient(135deg,#243246 50%,#2fa8ff 50%)"></i>Deck</button><button type="button" class="chip" data-theme="Memory Card" aria-pressed="false"><i style="background:linear-gradient(135deg,#2a3142 50%,#7f9cf0 50%)"></i>Memory Card</button><button type="button" class="chip" data-theme="Orb" aria-pressed="false"><i style="background:linear-gradient(135deg,#03140a 50%,#8ff03a 50%)"></i>Orb</button><button type="button" class="chip" data-theme="Cartridge" aria-pressed="false"><i style="background:linear-gradient(135deg,#dcdcd7 50%,#c4161c 50%)"></i>Cartridge</button><button type="button" class="chip" data-theme="Phosphor" aria-pressed="false"><i style="background:linear-gradient(135deg,#1c1204 50%,#ffb23e 50%)"></i>Phosphor</button></div>
+  </div></section>
+
+  <section id="categories"><div class="in">
+    <h2>Pick a topic</h2>
+    <p class="lead">Each topic opens on GitHub, where you can read posts and start your own with a free GitHub account.</p>
+    <div class="grid"><a class="card cat" href="https://github.com/Backwardsbud/BackLog-Front-end/discussions/categories/announcements"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l15-6v14L3 13z"/><path d="M7 12.5V18a2 2 0 0 0 4 0v-3.5"/></svg></div><h3>Announcements</h3><p>New versions, release notes and what's coming next.</p><span class="go">Open on GitHub &rarr;</span></a><a class="card cat" href="https://github.com/Backwardsbud/BackLog-Front-end/discussions/categories/q-a"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg></div><h3>Help and setup</h3><p>Stuck adding a ROM folder, an emulator or a store? Ask here.</p><span class="go">Open on GitHub &rarr;</span></a><a class="card cat" href="https://github.com/Backwardsbud/BackLog-Front-end/discussions/categories/show-and-tell"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></div><h3>Show and tell</h3><p>Share your setup, your shelves and the themes you've made.</p><span class="go">Open on GitHub &rarr;</span></a><a class="card cat" href="https://github.com/Backwardsbud/BackLog-Front-end/discussions/categories/ideas"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V16h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3z"/></svg></div><h3>Ideas</h3><p>Suggest features, systems or stores you'd like BackLog to support.</p><span class="go">Open on GitHub &rarr;</span></a><a class="card cat" href="https://github.com/Backwardsbud/BackLog-Front-end/discussions/categories/general"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg></div><h3>General</h3><p>Anything else about BackLog, emulation or your library.</p><span class="go">Open on GitHub &rarr;</span></a><a class="card cat" href="https://github.com/Backwardsbud/BackLog-Front-end/discussions/categories/polls"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Polls</h3><p>Vote on what gets worked on next.</p><span class="go">Open on GitHub &rarr;</span></a></div>
+  </div></section>
+
+  <section id="live"><div class="in">
+    <h2>Join the conversation</h2>
+    <p class="lead">Post and reply right here. Sign in with GitHub and your comment appears on this page and on GitHub.</p>
+    <div class="panel" id="giscus-box">
+      <div class="setup" id="giscus-setup">
+        <h3>Comments are almost ready</h3>
+        <p style="margin:0;color:var(--soft)">For the site owner: to show live comments here, connect this page to GitHub Discussions.</p>
+        <ol>
+          <li>On GitHub, open your BackLog-Front-end repo, go to <strong>Settings</strong> and turn on <strong>Discussions</strong>.</li>
+          <li>Install the free giscus app on that repo from <strong>github.com/apps/giscus</strong>.</li>
+          <li>Go to <strong>giscus.app</strong>, enter <code>Backwardsbud/BackLog-Front-end</code>, pick a category, and copy the <code>data-repo-id</code> and <code>data-category-id</code> it shows.</li>
+          <li>Paste those two values into the <code>GISCUS</code> settings near the bottom of this page's code.</li>
+        </ol>
+      </div>
+      <div id="giscus-mount"></div>
+    </div>
+  </div></section>
+
+  <section id="rules"><div class="in">
+    <h2>House rules</h2>
+    <p class="lead">A few basics to keep things friendly and useful.</p>
+    <ul class="rules">
+      <li><strong>Be kind</strong>Everyone was new to emulation once. Help the way you'd want to be helped.</li>
+      <li><strong>No ROM, BIOS or key links</strong>Don't share or ask for copyrighted games, BIOS files or keys. Use files from your own games and consoles.</li>
+      <li><strong>Search first</strong>Your question may already have an answer. If it does, add to that thread.</li>
+      <li><strong>Include the details</strong>For problems, say your BackLog version, Windows or Android, and the system or store involved. A screenshot of BackLog's error message helps a lot.</li>
+    </ul>
+  </div></section>
+
+  <footer>BackLog is an independent project and isn't affiliated with any console maker or game store. All product names are trademarks of their owners.</footer>
+</div>
+<div id="bl-toast" role="status" aria-live="polite"></div>
+
+<script>
+// ---- Settings: fill these in when you have them ----
+var DISCORD_INVITE = 'https://discord.gg/yEWfpt7Kp';            // e.g. 'https://discord.gg/yourcode'
+var GISCUS = {
+  repo: 'Backwardsbud/BackLog-Front-end',
+  repoId: 'R_kgDOWHlgnw',           // data-repo-id from giscus.app
+  category: 'General',
+  categoryId: 'DIC_kwDOWHlgn84DMu_v' // data-category-id from giscus.app
+};
+// ----------------------------------------------------
+
+(function () {
+  var T = {
+    'Tide': ['#0d3566','#041226','#10325a','#eef4ff','#9db3d1','#86cbff','#04182f','#b9e0ff'],
+    'Monolith': ['#1d2128','#0d0f13','#262b34','#f4f6f9','#9aa3b2','#ffffff','#14171c','#6f89b8'],
+    'Blade': ['#e9edf0','#c3cad0','#f7f9fa','#1b2127','#5b6670','#4f9d2d','#ffffff','#ffffff'],
+    'Deck': ['#243246','#121a26','#2a3a52','#e6edf5','#8fa2ba','#2fa8ff','#06131f','#2fa8ff'],
+    'Memory Card': ['#2a3142','#07080c','#252b39','#eceef3','#9aa3b5','#7f9cf0','#0a0f1f','#c9d3ee'],
+    'Orb': ['#03140a','#000301','#0b2212','#e9ffdc','#8fbb7c','#8ff03a','#061402','#3dff5e'],
+    'Cartridge': ['#dcdcd7','#b8b8b2','#ececea','#1f1f1f','#585856','#c4161c','#ffffff','#3a3a3a'],
+    'Phosphor': ['#1c1204','#0b0702','#2a1b06','#ffcf7a','#b98a3e','#ffb23e','#1a1003','#ffb23e']
+  };
+  var LIGHT = { 'Blade': 1, 'Cartridge': 1 };
+  var current = 'Tide';
+  function rgb(h) { return [1,3,5].map(function (i) { return parseInt(h.substr(i,2),16); }); }
+  function mix(a, b) { var x = rgb(a), y = rgb(b); return 'rgb(' + x.map(function (v, i) { return Math.round((v + y[i]) / 2); }).join(',') + ')'; }
+  function apply(name) {
+    var c = T[name]; if (!c) return; current = name;
+    var st = document.documentElement.style;
+    st.setProperty('--bg-top', c[0]); st.setProperty('--bg-bottom', c[1]);
+    st.setProperty('--surface-rgb', rgb(c[2]).join(',')); st.setProperty('--bg-rgb', rgb(c[1]).join(','));
+    st.setProperty('--text', c[3]); st.setProperty('--text-rgb', rgb(c[3]).join(','));
+    st.setProperty('--muted', c[4]); st.setProperty('--soft', mix(c[3], c[4]));
+    st.setProperty('--accent', c[5]); st.setProperty('--accent-rgb', rgb(c[5]).join(',')); st.setProperty('--accent-ink', c[6]);
+    st.setProperty('--ribbon', c[7]);
+    document.querySelectorAll('.chip').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-theme') === name ? 'true' : 'false'); });
+    var f = document.querySelector('iframe.giscus-frame');
+    if (f) f.contentWindow.postMessage({ giscus: { setConfig: { theme: LIGHT[name] ? 'light' : 'dark_dimmed' } } }, 'https://giscus.app');
+  }
+  document.querySelectorAll('.chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      apply(b.getAttribute('data-theme'));
+      try { localStorage.setItem('backlog-theme', b.getAttribute('data-theme')); } catch (e) {}
+    });
+  });
+  // Use the theme picked on the Home page, where Google Sites allows it.
+  try { var saved = localStorage.getItem('backlog-theme'); if (saved && T[saved]) apply(saved); } catch (e) {}
+
+  // Toast for buttons that aren't set up yet
+  var toast = document.getElementById('bl-toast'), t;
+  function say(msg) { toast.textContent = msg; toast.classList.add('on'); clearTimeout(t); t = setTimeout(function () { toast.classList.remove('on'); }, 2600); }
+
+  // Discord button
+  var d = document.getElementById('discord');
+  if (DISCORD_INVITE) { d.href = DISCORD_INVITE; } else { d.addEventListener('click', function (e) { e.preventDefault(); say('Discord server coming soon'); }); }
+
+  // Real links open in a new tab: Google Sites blocks an embed from replacing the page.
+  document.querySelectorAll('a[href^="http"]').forEach(function (a) { a.target = '_blank'; a.rel = 'noopener'; });
+
+  // Live comments through giscus, once the IDs are filled in
+  if (GISCUS.repoId && GISCUS.categoryId) {
+    document.getElementById('giscus-setup').style.display = 'none';
+    var s = document.createElement('script');
+    s.src = 'https://giscus.app/client.js'; s.async = true; s.crossOrigin = 'anonymous';
+    var a = { 'data-repo': GISCUS.repo, 'data-repo-id': GISCUS.repoId, 'data-category': GISCUS.category, 'data-category-id': GISCUS.categoryId,
+      'data-mapping': 'specific', 'data-term': 'BackLog Community', 'data-strict': '0', 'data-reactions-enabled': '1', 'data-emit-metadata': '0',
+      'data-input-position': 'bottom', 'data-theme': LIGHT[current] ? 'light' : 'dark_dimmed', 'data-lang': 'en', 'data-loading': 'lazy' };
+    Object.keys(a).forEach(function (k) { s.setAttribute(k, a[k]); });
+    document.getElementById('giscus-mount').appendChild(s);
+  }
+})();
+</script>
+</body>
+</html>
