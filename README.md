@@ -3,7 +3,7 @@
 <p align="center">
   <strong>One frontend. Your entire gaming collection.</strong>
   <br>
-  A customizable, console-inspired gaming experience for Windows and Android.
+  A customizable, console-inspired gaming experience for Windows, Iphone & Android.
   <br><br>
   <a href="https://www.backlogfrontend.com/">🌐 Official Website</a> •
   <a href="https://github.com/Backwardsbud/BackLog-Front-end/releases">⬇️ Download BackLog</a> •
